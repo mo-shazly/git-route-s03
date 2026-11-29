@@ -1,0 +1,21 @@
+name: upload/download artifact
+
+
+#workflow > check cache 1: HIT  (reuse), 2: MISS(download)
+on:
+    push
+
+jobs:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Cache
+          uses: actions/cache@v6.1.0
+          with:
+            path: ~/.npm
+            key: ${{ runner.os }}-npm-$ {{ hashFiles('**/package-lock.json') }}
+            restore-keys: |
+            ${{ runner.os }}-npm
+
+
+            
