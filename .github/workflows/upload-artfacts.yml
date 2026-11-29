@@ -18,8 +18,12 @@ on:
       - 'feature/*'
       - main
 
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-    build-job1:
+    test:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
@@ -30,7 +34,7 @@ jobs:
                 chmod +x script.sh
                 ./script.sh
              
-    test-job2:
+    build:
     
       runs-on: ubuntu-latest
       steps:
@@ -44,7 +48,7 @@ jobs:
                 ls -l
 
 
-    upload-job3:
+    deploy:
   
       runs-on: ubuntu-latest
       steps:
