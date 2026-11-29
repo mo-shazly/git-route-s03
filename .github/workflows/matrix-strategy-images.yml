@@ -9,12 +9,12 @@ jobs:
     deploy-images:
         strategy:
             matrix:
-                os: [ubuntu-latest, ubuntu-20.4, windows-latest]
+                os: [ubuntu-latest, windows-latest]
                 images: [hello-world, alpine]
                 exclude:
                   - images: alpine
                     os: windows-latest
-                    
+
         runs-on: ${{ matrix.os }}
         steps:
             - name: echo docker details
