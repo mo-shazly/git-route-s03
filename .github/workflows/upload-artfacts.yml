@@ -1,10 +1,15 @@
 name: upload-artifact-multi-jobs
 
+
+#developer push 1
+#developer push 2
+#developer push 3
+#developer push 4
+#developer push 5
 #filters
 
 on:
-  pull_request:
-  workflow_dispatch:
+
   push:
     branches:
       - 'feature/*'
@@ -23,7 +28,7 @@ jobs:
                 ./script.sh
              
     test-job2:
-      needs: build-job1
+    
       runs-on: ubuntu-latest
       steps:
             - name: Checkout
@@ -37,7 +42,7 @@ jobs:
 
 
     upload-job3:
-      needs: [test-job2,build-job1]
+  
       runs-on: ubuntu-latest
       steps:
             - name: Checkout
